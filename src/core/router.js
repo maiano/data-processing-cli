@@ -1,3 +1,5 @@
+import { parseArgs } from "util";
+
 const commands = {};
 
 export function registerCommand(name, handler) {
@@ -12,11 +14,13 @@ export async function runCommand(input) {
 
     if (!handler) {
       console.log("Invalid input");
-      return;
+      return false;
     }
 
-    await handler(args);
-  } catch {
-    console.log("Operation failed");
+    await handler(parseArgs(args));
+    return true;
+  } catch (e) {
+    if (e.message === "INVALID_INPUT") console.log("Invalid input");
+    else console.log("Operation failed");
   }
 }

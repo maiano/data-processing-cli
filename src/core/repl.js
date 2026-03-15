@@ -19,9 +19,8 @@ export function run() {
       return;
     }
 
-    await runCommand(input);
-
-    console.log(`You are currently in ${state.cwd}`);
+    const success = await runCommand(input);
+    if (success) console.log(`You are currently in ${state.cwd}`);
     rl.prompt();
   });
 
