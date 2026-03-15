@@ -7,6 +7,7 @@ import { cd } from "./navigation/cd.js";
 import { ls } from "./navigation/ls.js";
 
 import { count } from "./commands/count.js";
+import { hash } from "./commands/hash.js";
 
 console.log("Welcome to Data Processing CLI!");
 console.log(`You are currently in ${state.cwd}`);
@@ -16,5 +17,6 @@ registerCommand("cd", cd);
 registerCommand("ls", ls);
 
 registerCommand("count", count);
+registerCommand("hash", hash);
 
 run();
