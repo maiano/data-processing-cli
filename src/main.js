@@ -9,6 +9,8 @@ import { ls } from "./navigation/ls.js";
 import { count } from "./commands/count.js";
 import { hash } from "./commands/hash.js";
 import { hashCompare } from "./commands/hashCompare.js";
+import { csvToJson } from "./commands/csvToJson.js";
+import { jsonToCsv } from "./commands/jsonToCsv.js";
 
 console.log("Welcome to Data Processing CLI!");
 console.log(`You are currently in ${state.cwd}`);
@@ -20,5 +22,7 @@ registerCommand("ls", ls);
 registerCommand("count", count);
 registerCommand("hash", hash);
 registerCommand("hash-compare", hashCompare);
+registerCommand("csv-to-json", csvToJson);
+registerCommand("json-to-csv", jsonToCsv);
 
 run();
