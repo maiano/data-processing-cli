@@ -1,19 +1,27 @@
-export function parseArgs(args) {
-  const result = {};
+export function parseArgs(tokens) {
+  const result = { _: [] };
 
-  for (let i = 0; i < args.length; i++) {
-    const arg = args[i];
-    if (!arg.startsWith("--")) continue;
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
 
-    const key = arg.slice(2);
-    const next = args[i + 1];
+    if (token.startsWith("--")) {
+      const key = token.slice(2);
 
-    if (next === undefined || next.startsWith("--")) {
-      result[key] = true;
-    } else {
-      result[key] = next;
-      i++;
+      if (!key) continue;
+
+      const next = tokens[i + 1];
+
+      if (next === undefined || next.startsWith("--")) {
+        result[key] = true;
+      } else {
+        result[key] = next;
+        i++;
+      }
+
+      continue;
     }
+
+    result._.push(token);
   }
 
   return result;
