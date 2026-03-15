@@ -6,11 +6,15 @@ import { up } from "./navigation/up.js";
 import { cd } from "./navigation/cd.js";
 import { ls } from "./navigation/ls.js";
 
+import { count } from "./commands/count.js";
+
 console.log("Welcome to Data Processing CLI!");
 console.log(`You are currently in ${state.cwd}`);
 
 registerCommand("up", up);
 registerCommand("cd", cd);
 registerCommand("ls", ls);
+
+registerCommand("count", count);
 
 run();
